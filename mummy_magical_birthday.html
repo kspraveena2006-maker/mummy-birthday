@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Mummy! ✨</title>
+<style>
+:root{--gold:#ffe6a6;--pink:#ffd8ed;--ink:#21143d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 100%,#603b83 0%,#21143d 48%,#090b25 100%);overflow-x:hidden}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff7d6;box-shadow:0 0 10px 2px #fff4c4;animation:twinkle 2.5s infinite alternate}
+@keyframes twinkle{to{opacity:.2;transform:scale(.55)}}
+.moon{position:fixed;top:8%;right:12%;width:72px;height:72px;border-radius:50%;background:#fff0c4;box-shadow:0 0 35px 12px #ffe7a477;opacity:.9}
+main{position:relative;z-index:1;max-width:850px;margin:auto;padding:75px 22px 55px;text-align:center}
+.kicker{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font:12px Arial,sans-serif}
+h1{font-size:clamp(2.8rem,8vw,5.6rem);line-height:1.05;margin:18px 0;color:#fff2c9;text-shadow:0 0 25px #f8bde8aa}
+.subtitle{font-size:clamp(1.05rem,3vw,1.35rem);color:#f5dff5;line-height:1.7}
+.crown{font-size:42px;filter:drop-shadow(0 0 12px #ffe6a6)}
+.card{margin:35px auto 25px;max-width:650px;padding:30px 26px;border:1px solid #ffe6a677;border-radius:24px;background:#ffffff10;backdrop-filter:blur(8px);box-shadow:0 12px 55px #08051e77}
+.card h2{color:var(--gold);font-size:1.8rem;margin:0 0 14px}
+.card p{font-size:1.12rem;line-height:1.85;color:#fff0fb;margin:0}
+button{border:0;border-radius:999px;padding:14px 25px;margin:10px 6px;background:linear-gradient(110deg,#ffe7a7,#ffc9e8);color:#321b4b;font-weight:bold;font-size:1rem;cursor:pointer;box-shadow:0 5px 22px #ffcae866;transition:.2s}
+button:hover{transform:translateY(-3px);box-shadow:0 8px 28px #ffcae899}
+.hidden{display:none}
+.gift{font-size:64px;animation:bob 2s infinite ease-in-out;cursor:pointer}
+@keyframes bob{50%{transform:translateY(-10px) rotate(4deg)}}
+#letter{margin-top:18px}
+.footer{color:#d9c5eb;font:12px Arial,sans-serif;letter-spacing:.12em;margin-top:50px}
+.butterfly{position:fixed;z-index:0;font-size:25px;opacity:.8;animation:float 12s linear infinite}
+@keyframes float{0%{transform:translate(-10vw,110vh) rotate(0)}100%{transform:translate(110vw,-15vh) rotate(35deg)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+@media(max-width:520px){main{padding-top:90px}.card{padding:25px 19px}.moon{width:48px;height:48px}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div><div class="moon"></div>
+<div class="butterfly" style="left:8%;animation-delay:-3s">🦋</div>
+<div class="butterfly" style="left:70%;animation-delay:-8s;animation-duration:15s">🦋</div>
+<canvas id="confetti"></canvas>
+<main>
+  <div class="crown">👑</div>
+  <div class="kicker">A little fairytale made with love</div>
+  <h1>Happy Birthday,<br>Mummy! ✨</h1>
+  <p class="subtitle">Today, the stars shine a little brighter<br>because someone truly special was born. 🌙</p>
+
+  <section class="card">
+    <h2>To our beautiful Queen 💖</h2>
+    <p>You make ordinary days feel magical. Your love is our comfort, your words are our strength, and your presence makes every place feel like home. May your year be filled with peaceful moments, happy surprises, good health and countless reasons to smile.</p>
+  </section>
+
+  <button id="wishBtn">Make a birthday wish ✨</button>
+  <button id="letterBtn">Open your little letter 💌</button>
+  <section class="card hidden" id="letter">
+    <h2>A message from the heart</h2>
+    <p>Dear Mummy,<br><br>Thank you for every little thing you do and for filling our lives with so much love. No gift could ever express how precious you are to us. We hope this day reminds you how deeply you are loved. Keep shining, our forever queen!<br><br>With all our love, always. 💗</p>
+  </section>
+
+  <section class="card">
+    <h2>A tiny surprise 🎁</h2>
+    <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open surprise gift">🎁</div>
+    <p id="giftText">Tap the gift to reveal your surprise!</p>
+  </section>
+  <p class="footer">MADE WITH LOVE · FOR THE MOST SPECIAL MUMMY</p>
+</main>
+<script>
+const sky=document.getElementById('sky');
+for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';s.style.opacity=.3+Math.random()*.7;sky.appendChild(s)}
+document.getElementById('letterBtn').onclick=()=>{document.getElementById('letter').classList.toggle('hidden');document.getElementById('letterBtn').textContent=document.getElementById('letter').classList.contains('hidden')?'Open your little letter 💌':'Close your letter 💌'};
+document.getElementById('wishBtn').onclick=()=>{burst();alert('May all your sweetest wishes come true, Mummy! 💖✨')};
+function openGift(){document.getElementById('gift').textContent='💐';document.getElementById('giftText').innerHTML='Your surprise is a thousand hugs, endless love, and a lifetime of beautiful memories. Happy Birthday, Mummy! 💗';burst()}
+document.getElementById('gift').onclick=openGift;document.getElementById('gift').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}};
+const canvas=document.getElementById('confetti'),ctx=canvas.getContext('2d');let pieces=[],raf;
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}addEventListener('resize',resize);resize();
+function burst(){pieces=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*9,vy:Math.random()*-9-2,g:.16,size:3+Math.random()*5,life:100,emoji:Math.random()>.8?'✦':''}));cancelAnimationFrame(raf);draw()}
+function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);pieces=pieces.filter(p=>p.life-->0&&p.y<canvas.height+20);for(const p of pieces){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;ctx.fillStyle=['#ffe6a6','#ffd8ed','#cdb7ff','#ffffff'][Math.floor(Math.random()*4)];ctx.fillRect(p.x,p.y,p.size,p.size)}if(pieces.length)raf=requestAnimationFrame(draw)}
+</script>
+</body>
+</html>
